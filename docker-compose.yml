@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./product-service
+    container_name: product-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    container_name: inventory-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
